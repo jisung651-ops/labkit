@@ -1,0 +1,32 @@
+# 단위 시험 · 화면 스크립트 문법 · 업그레이드 묶음 만들기 확인
+# ESXi · PNETLab 이 필요한 통합 시험(labkit.e2e)과 화면 점검(tools/smoke_ui.py)은 컨트롤러에 대고 손으로 돌린다.
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: 단위 시험 (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]          # 22.04 · 24.04 컨트롤러의 기본 Python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install pyyaml jinja2
+      - name: 단위 시험
+        run: python -m unittest discover -s tests -v
+      - name: 화면 스크립트 문법
+        run: for f in labkit/static/*.js; do node --check "$f"; done
+      - name: 업그레이드 묶음 만들기 (시험용 키로)
+        run: |
+          mkdir -p "$RUNNER_TEMP/k" && ssh-keygen -q -t ed25519 -N "" -f "$RUNNER_TEMP/k/release_ed25519"
+          LABKIT_RELEASE_KEY="$RUNNER_TEMP/k/release_ed25519" python -m labkit release
+          ls -l dist/

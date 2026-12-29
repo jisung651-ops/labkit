@@ -1,0 +1,6 @@
+labkit.yml
+__pycache__/
+*.vmdk
+*.ova
+*.qcow2
+dist/
