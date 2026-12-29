@@ -144,4 +144,6 @@ python -m unittest discover -s tests      # ESXi 없이 도는 단위 시험 134
 
 데이터센터 네트워크 과정의 파이널 프로젝트를 하면서 관리 서버를 깔고 패브릭을 다시 짓는 일을 몇 번이나 되풀이했습니다. 그 경험을 바탕으로 따로 만든 것이 labkit입니다. 앞선 프로젝트들은 [dc-netops-portfolio](https://github.com/jisung651-ops/dc-netops-portfolio)에 있습니다.
 
-포털에 넣은 글꼴은 Pretendard(OFL), 아이콘은 Lucide(ISC)입니다. 라이선스 문구는 [`labkit/static/LICENSES.txt`](labkit/static/LICENSES.txt)에 있습니다.
+## 라이선스
+
+코드는 [MIT](LICENSE)입니다. 포털에 넣은 글꼴은 Pretendard(OFL), 아이콘은 Lucide(ISC)이고 문구는 [`labkit/static/LICENSES.txt`](labkit/static/LICENSES.txt)에 있습니다. OVA 안의 Ubuntu와 앱 이미지(Prometheus, Grafana 등)는 각자의 라이선스를 따릅니다.
